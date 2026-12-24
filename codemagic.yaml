@@ -9,9 +9,7 @@ workflows:
       - name: Extract project zip
         script: |
           unzip -o fps-shooter-ios-project.zip
-          cp -R ios-fps/. .
-          python3 -c "import pathlib; p=pathlib.Path('App/Sources/GameViewController.swift'); s=p.read_text(); s=s.replace('.sorted { \$0.distance < \$1.distance }', '.sorted(by: { \$0.distance < \$1.distance })'); p.write_text(s)"
-          grep -n "sorted" App/Sources/GameViewController.swift
+          if [ -f ios-fps/project.yml ] && [ ! -f ./project.yml ]; then cp -R ios-fps/. .; fi
           ls -la
       - name: Install XcodeGen
         script: brew install xcodegen
