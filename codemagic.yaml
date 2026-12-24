@@ -9,6 +9,7 @@ workflows:
       - name: Extract project zip
         script: |
           unzip -o fps-shooter-ios-project.zip
+          cp -R ios-fps/. .
           ls -la
       - name: Install XcodeGen
         script: brew install xcodegen
